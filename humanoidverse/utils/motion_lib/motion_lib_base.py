@@ -417,10 +417,12 @@ class MotionLibBase():
         return sum(self._motion_lengths)
 
     def get_motion_num_steps(self, motion_ids=None):
-        if motion_ids is None:
-            return (self._motion_num_frames * self._sim_fps / self._motion_fps).ceil().int()
-        else:
-            return (self._motion_num_frames[motion_ids] * self._sim_fps / self._motion_fps).ceil().int()
+        num_frames = self._motion_num_frames
+        motion_fps = self._motion_fps
+        if motion_ids is not None:
+            num_frames = num_frames[motion_ids]
+            motion_fps = motion_fps[motion_ids]
+        return (num_frames * self._sim_fps / motion_fps).ceil().int()
 
     def sample_time(self, motion_ids, truncate_time=None):
         n = len(motion_ids)
